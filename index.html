@@ -15,6 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    (function () { try { var s = localStorage.getItem("lc-theme"); if (s === "dark" || s === "light") document.documentElement.setAttribute("data-theme", s); } catch (e) {} })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -45,6 +48,11 @@
       <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><circle cx="9" cy="9.5" r="2"/><path d="m21 16-5-5-9 9.5"/></symbol>
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21.5s8-3.5 8-10V5l-8-2.5L4 5v6.5c0 6.5 8 10 8 10Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 3.5v5h5"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
     </defs>
   </svg>
@@ -58,13 +66,14 @@
         <img src="assets/wordmark.webp" alt="LifeCare" width="120" height="26" class="brand-word" />
       </a>
       <nav class="main-nav" aria-label="القائمة الرئيسية" id="mainNav">
+        <a href="#demo" data-i18n="nav.demo">شوف الديمو</a>
         <a href="#roles" data-i18n="nav.roles">لمين LifeCare؟</a>
         <a href="#doctors" data-i18n="nav.doctors">للأطباء</a>
-        <a href="#journey" data-i18n="nav.journey">رحلة المريض</a>
         <a href="#nursing" data-i18n="nav.nursing">التمريض المنزلي</a>
         <a href="#faq" data-i18n="nav.faq">أسئلة شائعة</a>
       </nav>
       <div class="header-actions">
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="الوضع الداكن"><svg class="i-moon"><use href="#i-moon"/></svg><svg class="i-sun"><use href="#i-sun"/></svg></button>
         <button class="lang-toggle" type="button" id="langToggle" aria-label="Switch to English">EN</button>
         <a class="btn btn-ghost" data-app="/login" data-i18n="cta.login">تسجيل الدخول</a>
         <a class="btn btn-primary btn-sm header-cta" data-app="/pages/patient-signup" data-i18n="cta.start">أنشئ حساب</a>
@@ -174,6 +183,137 @@
           <li><svg><use href="#i-file"/></svg><span data-i18n="fact.3">ملف طبي لكل العيلة</span></li>
           <li><svg><use href="#i-globe"/></svg><span data-i18n="fact.4">عربي وإنجليزي</span></li>
         </ul>
+      </div>
+    </section>
+
+
+    <!-- ============ DEMO PLAYER ============ -->
+    <section class="demo" id="demo">
+      <div class="wrap">
+        <div class="section-head center">
+          <h2 data-i18n="v.title">شوف LifeCare بيشتغل إزاي في أقل من دقيقة</h2>
+          <p data-i18n="v.lead">رحلة حجز كاملة: من البحث عن الطبيب، للقبول والتذكير، للروشتة والمتابعة من البيت.</p>
+        </div>
+
+        <div class="vp" id="player" data-state="idle">
+          <div class="vp-screen" id="vpScreen">
+            <div class="vp-canvas" id="vpCanvas">
+
+              <!-- Scene 1: search -->
+              <div class="sc rest" data-dur="6" data-key="v.c1">
+                <div class="sc-cap"><span class="sc-step">1 / 6</span><h3 data-i18n="v.s1">ابحث عن طبيب</h3><p data-i18n="v.s1d">اختار التخصص والمنطقة، وشوف الأطباء وتقييماتهم وأقرب ميعاد متاح.</p></div>
+                <div class="sc-ui">
+                  <div class="vk-card vk-search">
+                    <span class="vk-field"><svg><use href="#i-steth"/></svg><span class="typed" style="--d:.4s;--n:5" data-i18n="spec.internal">باطنة</span></span>
+                    <span class="vk-field"><svg><use href="#i-pin"/></svg><span class="typed" style="--d:1.1s;--n:7" data-i18n="v.area">المعادي</span></span>
+                    <span class="vk-btn tap" style="--t:2s"><svg><use href="#i-search"/></svg><span data-i18n="v.searchBtn">بحث</span></span>
+                  </div>
+                  <div class="vk-results">
+                    <div class="vk-card vk-doc a tap" style="--d:2.5s;--t:4.4s"><span class="avatar" data-i18n="demo.avatar">س</span><div><b data-i18n="demo.name">د. سارة عادل</b><small data-i18n="v.r1">باطنة وسكر · المعادي</small></div><span class="vk-meta"><span class="vk-rate"><svg><use href="#i-star"/></svg>4.9</span><small data-i18n="v.r1n">أقرب ميعاد: النهارده 10:30</small></span></div>
+                    <div class="vk-card vk-doc a" style="--d:2.8s"><span class="avatar alt" data-i18n="v.av2">م</span><div><b data-i18n="v.r2">د. محمد فؤاد</b><small data-i18n="v.r2s">باطنة وكبد · المعادي</small></div><span class="vk-meta"><span class="vk-rate"><svg><use href="#i-star"/></svg>4.8</span><small data-i18n="v.r2n">أقرب ميعاد: بكرة 6:00</small></span></div>
+                    <div class="vk-card vk-doc a" style="--d:3.1s"><span class="avatar alt2" data-i18n="v.av3">ه</span><div><b data-i18n="v.r3">د. هالة سمير</b><small data-i18n="v.r3s">باطنة عامة · دجلة</small></div><span class="vk-meta"><span class="vk-rate"><svg><use href="#i-star"/></svg>4.7</span><small data-i18n="v.r3n">أقرب ميعاد: الاتنين 11:00</small></span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 2: book -->
+              <div class="sc" data-dur="7" data-key="v.c2">
+                <div class="sc-cap"><span class="sc-step">2 / 6</span><h3 data-i18n="v.s2">اختار الميعاد واحجز</h3><p data-i18n="v.s2d">المواعيد المعروضة هي المتاحة فعلًا. تقدر تحجز لنفسك أو لحد من عيلتك.</p></div>
+                <div class="sc-ui">
+                  <div class="vk-card vk-book">
+                    <div class="vk-head"><span class="avatar" data-i18n="demo.avatar">س</span><div><b data-i18n="demo.name">د. سارة عادل</b><small data-i18n="v.r1">باطنة وسكر · المعادي</small></div><span class="vk-price" data-i18n="v.price">الكشف 400 ج.م</span></div>
+                    <div class="vk-days"><span data-i18n="v.d1">سبت 13</span><span class="sel-on tap" style="--t:.8s" data-i18n="v.d2">أحد 14</span><span data-i18n="v.d3">اتنين 15</span><span data-i18n="v.d4">تلات 16</span></div>
+                    <div class="vk-slots"><span class="off">10:00</span><span class="sel-on tap" style="--t:2s">10:30</span><span>11:00</span><span>11:30</span><span class="off">12:00</span><span>12:30</span></div>
+                    <div class="vk-for"><span data-i18n="v.for">الحجز لـ:</span><b class="a" style="--d:2.6s" data-i18n="v.forMe">أنا (أحمد محمود)</b></div>
+                    <span class="vk-btn wide tap" style="--t:3.6s" data-i18n="demo.book">تأكيد الحجز</span>
+                  </div>
+                  <div class="vk-toast ok a" style="--d:4.2s"><svg><use href="#i-check"/></svg><span data-i18n="v.sent">تم إرسال طلب الحجز للطبيب</span></div>
+                </div>
+              </div>
+
+              <!-- Scene 3: doctor accepts -->
+              <div class="sc" data-dur="6" data-key="v.c3">
+                <div class="sc-cap"><span class="sc-step">3 / 6</span><h3 data-i18n="v.s3">الطبيب بيقبل الطلب</h3><p data-i18n="v.s3d">الطلب بيظهر في لوحة الطبيب فورًا، وبضغطة يقبله أو يرفضه.</p></div>
+                <div class="sc-ui">
+                  <div class="vk-card vk-dash">
+                    <div class="vk-dash-head"><b data-i18n="v.reqHead">طلبات الحجز · عيادة المعادي</b><span class="vk-bell a" style="--d:.8s"><svg><use href="#i-bell"/></svg>1</span></div>
+                    <div class="vk-row new a" style="--d:.8s"><span class="avatar sm" data-i18n="v.av4">أ</span><div><b data-i18n="d.v.r1">أحمد محمود</b><small data-i18n="v.reqWhen">كشف جديد · الأحد 10:30 ص</small></div>
+                      <span class="vk-actions"><span class="swap-out" style="--t:2.9s"><i class="accept tap" style="--t:2.5s" data-i18n="d.v.accept">قبول</i><i data-i18n="d.v.reject">رفض</i></span><em class="tag ok swap-in" style="--t:2.9s" data-i18n="st.confirmed">مؤكد</em></span></div>
+                    <div class="vk-row"><span class="avatar sm alt" data-i18n="v.av5">م</span><div><b data-i18n="d.v.r2">منى سمير</b><small data-i18n="v.reqWhen2">استشارة · الأحد 11:00 ص</small></div><em class="tag ok" data-i18n="st.confirmed">مؤكد</em></div>
+                    <div class="vk-row"><span class="avatar sm alt2" data-i18n="v.av6">ك</span><div><b data-i18n="v.reqName3">كريم عادل</b><small data-i18n="v.reqWhen3">متابعة · الأحد 12:30 م</small></div><em class="tag ok" data-i18n="st.confirmed">مؤكد</em></div>
+                  </div>
+                  <div class="vk-toast a" style="--d:3.4s"><svg><use href="#i-bell"/></svg><span data-i18n="v.notified">اتبعت إشعار للمريض بالقبول</span></div>
+                </div>
+              </div>
+
+              <!-- Scene 4: reminders -->
+              <div class="sc" data-dur="6" data-key="v.c4">
+                <div class="sc-cap"><span class="sc-step">4 / 6</span><h3 data-i18n="v.s4">إشعار وتذكير قبل الموعد</h3><p data-i18n="v.s4d">المريض بيعرف إن الحجز اتأكد، وبيوصله تذكير قبل الموعد بيوم وقبله بساعة.</p></div>
+                <div class="sc-ui">
+                  <div class="vk-lock">
+                    <p class="vk-clock">9:41</p><p class="vk-date" data-i18n="v.lockDate">السبت 13 ديسمبر</p>
+                    <div class="vk-note a" style="--d:.5s"><img src="assets/mark.webp" alt="" /><div><b data-i18n="demo.t1">د. سارة قبلت طلبك</b><small data-i18n="v.n1">الأحد 10:30 ص · عيادة المعادي</small></div><time data-i18n="v.now">الآن</time></div>
+                    <div class="vk-note a" style="--d:2s"><img src="assets/mark.webp" alt="" /><div><b data-i18n="v.n2">تذكير: موعدك بكرة الساعة 10:30</b><small data-i18n="v.n2s">د. سارة عادل · عيادة المعادي</small></div><time data-i18n="v.ago1">بكرة</time></div>
+                    <div class="vk-note a" style="--d:3.5s"><img src="assets/mark.webp" alt="" /><div><b data-i18n="v.n3">موعدك بعد ساعة</b><small data-i18n="v.n3s">اضغط لعرض العنوان</small></div><time data-i18n="v.ago2">9:30 ص</time></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 5: prescription -->
+              <div class="sc" data-dur="7" data-key="v.c5">
+                <div class="sc-cap"><span class="sc-step">5 / 6</span><h3 data-i18n="v.s5">الكشف والروشتة</h3><p data-i18n="v.s5d">الطبيب بيسجّل العلامات الحيوية ويكتب الروشتة، وكل ده بيتحفظ في ملف المريض.</p></div>
+                <div class="sc-ui">
+                  <div class="vk-card vk-rx">
+                    <div class="vk-rx-head"><img src="assets/mark.webp" alt="" /><div><b data-i18n="v.rxTitle">روشتة · د. سارة عادل</b><small data-i18n="v.rxFor">المريض: أحمد محمود · 42 سنة</small></div></div>
+                    <div class="vk-vitals"><span class="a" style="--d:.5s" data-i18n="v.vit1">الضغط 120/80</span><span class="a" style="--d:.8s" data-i18n="v.vit2">السكر الصايم 160</span><span class="a" style="--d:1.1s" data-i18n="v.vit3">النبض 78</span></div>
+                    <ol class="vk-meds">
+                      <li class="a" style="--d:1.6s"><b data-i18n="v.m1">ميتفورمين 500 مجم</b><small data-i18n="v.m1d">حباية مرتين يوميًا بعد الأكل · 30 يوم</small></li>
+                      <li class="a" style="--d:2.3s"><b data-i18n="v.m2">أتورفاستاتين 20 مجم</b><small data-i18n="v.m2d">حباية بالليل · 30 يوم</small></li>
+                      <li class="a" style="--d:3s"><b data-i18n="v.m3">فيتامين د 50,000 وحدة</b><small data-i18n="v.m3d">كبسولة أسبوعيًا · 8 أسابيع</small></li>
+                    </ol>
+                    <span class="vk-btn wide tap" style="--t:4s" data-i18n="v.sendRx">إرسال للمريض</span>
+                  </div>
+                  <div class="vk-toast ok a" style="--d:4.5s"><svg><use href="#i-check"/></svg><span data-i18n="v.saved">اتحفظت في ملف المريض واتبعتت الفاتورة</span></div>
+                </div>
+              </div>
+
+              <!-- Scene 6: home follow-up -->
+              <div class="sc" data-dur="7" data-key="v.c6">
+                <div class="sc-cap"><span class="sc-step">6 / 6</span><h3 data-i18n="v.s6">المتابعة من البيت</h3><p data-i18n="v.s6d">تذكير بكل جرعة، وشات مع الطبيب طول فترة المتابعة.</p></div>
+                <div class="sc-ui vk-home">
+                  <div class="vk-card vk-dose a" style="--d:.3s"><span class="vk-dose-ic"><svg><use href="#i-pill"/></svg></span><div><b data-i18n="v.dose">ميعاد جرعة: ميتفورمين 500</b><small data-i18n="v.doseT">النهارده 9:00 م · بعد الأكل</small></div><span class="vk-btn sm tap" style="--t:1.3s" data-i18n="v.taken">خدتها</span></div>
+                  <div class="vk-card vk-chat">
+                    <p class="bubble me a" style="--d:1.9s" data-i18n="ch.m1">دكتورة، السكر الصايم النهارده 160. أكمّل على نفس الجرعة؟</p>
+                    <p class="bubble them a" style="--d:3.2s" data-i18n="ch.m2">خليها حباية الصبح وحباية بالليل، وابعتلي القراية بعد أسبوع.</p>
+                    <div class="bubble me voice a" style="--d:4.4s"><svg><use href="#i-mic"/></svg><span class="wave"></span><small>0:14</small></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- End card -->
+              <div class="sc sc-end" data-dur="5" data-key="v.c7">
+                <div class="end-inner">
+                  <img src="assets/logo.webp" alt="LifeCare" class="end-logo a" style="--d:.2s" />
+                  <h3 class="a" style="--d:.6s" data-i18n="v.endT">كل ده في منصة واحدة</h3>
+                  <p class="a" style="--d:.9s" data-i18n="v.endD">للمرضى والأطباء والممرضين، بالعربي والإنجليزي.</p>
+                </div>
+              </div>
+            </div>
+
+            <button class="vp-big" id="vpBig" type="button" aria-label="تشغيل الديمو"><svg><use href="#i-play"/></svg><span data-i18n="v.play">شغّل الديمو</span></button>
+          </div>
+
+          <div class="vp-bar">
+            <button class="vp-btn" id="vpToggle" type="button" aria-label="تشغيل"><svg class="ic-play"><use href="#i-play"/></svg><svg class="ic-pause"><use href="#i-pause"/></svg><svg class="ic-replay"><use href="#i-replay"/></svg></button>
+            <div class="vp-chapters" id="vpChapters" role="group" aria-label="أجزاء الديمو"></div>
+            <span class="vp-time" id="vpTime" dir="ltr">0:00 / 0:44</span>
+          </div>
+        </div>
+
+        <div class="demo-ctas">
+          <a class="btn btn-primary" data-app="/pages/patient-signup" data-i18n="cta.patient">احجز كمريض</a>
+          <a class="btn btn-outline" data-app="/pages/doctor-signup" data-i18n="cta.doctor">سجّل عيادتك</a>
+        </div>
       </div>
     </section>
 

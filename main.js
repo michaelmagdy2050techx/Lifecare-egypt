@@ -115,8 +115,232 @@ tabs.forEach((tab, i) => {
   });
 });
 
+
+/* ---------- Theme: system by default, toggle overrides (saved) ---------- */
+const themeBtn = document.getElementById("themeToggle");
+const isDark = () => {
+  const t = document.documentElement.getAttribute("data-theme");
+  if (t) return t === "dark";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+};
+const syncThemeLabel = () => {
+  const en = document.documentElement.lang === "en";
+  const dark = isDark();
+  themeBtn.setAttribute("aria-label", dark ? (en ? "Light mode" : "الوضع الفاتح") : (en ? "Dark mode" : "الوضع الداكن"));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#081230" : "#0A2660");
+};
+themeBtn.addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("lc-theme", next); } catch (e) { /* storage unavailable */ }
+  syncThemeLabel();
+});
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", syncThemeLabel);
+syncThemeLabel();
+
+/* ---------- Demo player: scenes played on a timeline, like a short video ---------- */
+const player = document.getElementById("player");
+const vpScreen = document.getElementById("vpScreen");
+const vpCanvas = document.getElementById("vpCanvas");
+const scenes = [...vpCanvas.querySelectorAll(".sc")];
+const durs = scenes.map((s) => parseFloat(s.dataset.dur));
+const total = durs.reduce((a, b) => a + b, 0);
+const starts = durs.map((_, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
+const chaptersEl = document.getElementById("vpChapters");
+const timeEl = document.getElementById("vpTime");
+const toggleBtn = document.getElementById("vpToggle");
+let vt = 0, current = -1, playing = false, last = 0, raf = 0, userPaused = false;
+
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+const layout = () => {
+  const w = vpScreen.clientWidth;
+  const tall = w < 640;
+  player.dataset.layout = tall ? "tall" : "wide";
+  const cw = tall ? 480 : 960;
+  vpCanvas.style.transform = `scale(${w / cw})`;
+};
+new ResizeObserver(layout).observe(vpScreen);
+layout();
+
+const buildChapters = () => {
+  const en = document.documentElement.lang === "en";
+  chaptersEl.innerHTML = "";
+  scenes.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "vp-ch";
+    b.style.setProperty("--w", durs[i]);
+    const label = s.querySelector("h3")?.textContent || "LifeCare";
+    b.innerHTML = `<span class="bar"><span class="fill"></span></span><span>${label}</span>`;
+    b.setAttribute("aria-label", (en ? "Go to: " : "انتقل إلى: ") + label);
+    b.addEventListener("click", () => { seek(i); play(); });
+    chaptersEl.appendChild(b);
+  });
+  paint();
+};
+
+const showScene = (i, restart) => {
+  if (i === current && !restart) return;
+  scenes.forEach((s, k) => {
+    s.classList.remove("rest");
+    if (k !== i) s.classList.remove("on");
+  });
+  const s = scenes[i];
+  s.classList.remove("on");
+  void s.offsetWidth; // restart CSS animations
+  s.classList.add("on");
+  current = i;
+};
+
+const paint = () => {
+  const bars = chaptersEl.querySelectorAll(".vp-ch");
+  bars.forEach((b, i) => {
+    const p = Math.min(1, Math.max(0, (vt - starts[i]) / durs[i]));
+    b.querySelector(".fill").style.width = `${p * 100}%`;
+    b.setAttribute("aria-current", String(i === current));
+  });
+  timeEl.textContent = `${fmt(vt)} / ${fmt(total)}`;
+};
+
+const tick = (now) => {
+  const dt = (now - last) / 1000;
+  last = now;
+  vt = Math.min(total, vt + dt);
+  let i = starts.findIndex((st, k) => vt >= st && vt < st + durs[k]);
+  if (i === -1) i = scenes.length - 1;
+  showScene(i);
+  paint();
+  if (vt >= total) { end(); return; }
+  raf = requestAnimationFrame(tick);
+};
+
+const play = () => {
+  if (vt >= total) { vt = 0; current = -1; }
+  if (current === -1) showScene(0, true);
+  playing = true;
+  player.classList.remove("paused");
+  player.dataset.state = "playing";
+  toggleBtn.setAttribute("aria-label", document.documentElement.lang === "en" ? "Pause" : "إيقاف مؤقت");
+  last = performance.now();
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(tick);
+};
+const pause = () => {
+  playing = false;
+  cancelAnimationFrame(raf);
+  player.classList.add("paused");
+  player.dataset.state = "paused";
+  toggleBtn.setAttribute("aria-label", document.documentElement.lang === "en" ? "Play" : "تشغيل");
+};
+const end = () => {
+  playing = false;
+  cancelAnimationFrame(raf);
+  player.dataset.state = "ended";
+  toggleBtn.setAttribute("aria-label", document.documentElement.lang === "en" ? "Replay" : "إعادة التشغيل");
+};
+const seek = (i) => {
+  vt = starts[i];
+  showScene(i, true);
+  player.classList.remove("paused");
+  paint();
+};
+
+toggleBtn.addEventListener("click", () => {
+  if (playing) { userPaused = true; pause(); } else { userPaused = false; play(); }
+});
+document.getElementById("vpBig").addEventListener("click", () => { userPaused = false; play(); });
+
+// Start when the player is mostly on screen; pause when it scrolls away.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.55) {
+        if (!playing && !userPaused && !reduceMotion && player.dataset.state !== "ended") play();
+      } else if (playing && e.intersectionRatio < 0.2) {
+        pause();
+      }
+    });
+  }, { threshold: [0, 0.2, 0.55] }).observe(player);
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pause(); });
+buildChapters();
+
 /* ---------- Language: Arabic (default, from the HTML) / English ---------- */
 const EN = {
+  "v.av2": "M",
+  "v.av3": "H",
+  "v.av4": "A",
+  "v.av5": "M",
+  "v.av6": "K",
+  "nav.demo": "Watch the demo",
+  "v.title": "See how LifeCare works in under a minute",
+  "v.lead": "A full booking journey: finding a doctor, approval and reminders, the prescription, and follow-up from home.",
+  "v.play": "Play the demo",
+  "v.s1": "Find a doctor",
+  "v.s1d": "Pick a specialty and area, and see doctors, their ratings and the next open slot.",
+  "v.area": "Maadi",
+  "v.searchBtn": "Search",
+  "v.r1": "Internal medicine & diabetes · Maadi",
+  "v.r1n": "Next: today 10:30",
+  "v.r2": "Dr. Mohamed Fouad",
+  "v.r2s": "Internal medicine & hepatology · Maadi",
+  "v.r2n": "Next: tomorrow 6:00",
+  "v.r3": "Dr. Hala Samir",
+  "v.r3s": "General internal medicine · Degla",
+  "v.r3n": "Next: Monday 11:00",
+  "v.s2": "Pick a time and book",
+  "v.s2d": "Only slots that are really free are shown. Book for yourself or a family member.",
+  "v.price": "Visit EGP 400",
+  "v.d1": "Sat 13",
+  "v.d2": "Sun 14",
+  "v.d3": "Mon 15",
+  "v.d4": "Tue 16",
+  "v.for": "Booking for:",
+  "v.forMe": "Me (Ahmed Mahmoud)",
+  "v.sent": "Booking request sent to the doctor",
+  "v.s3": "The doctor accepts",
+  "v.s3d": "The request shows up on the doctor's dashboard instantly, ready to accept or decline.",
+  "v.reqHead": "Booking requests · Maadi clinic",
+  "v.reqWhen": "New visit · Sunday 10:30 AM",
+  "v.reqWhen2": "Consultation · Sunday 11:00 AM",
+  "v.reqName3": "Karim Adel",
+  "v.reqWhen3": "Follow-up · Sunday 12:30 PM",
+  "v.notified": "The patient was notified",
+  "v.s4": "Notified and reminded",
+  "v.s4d": "The patient learns the booking is confirmed, then gets reminders a day and an hour before.",
+  "v.lockDate": "Saturday 13 December",
+  "v.n1": "Sunday 10:30 AM · Maadi clinic",
+  "v.n2": "Reminder: your appointment is tomorrow at 10:30",
+  "v.n2s": "Dr. Sara Adel · Maadi clinic",
+  "v.n3": "Your appointment is in an hour",
+  "v.n3s": "Tap to see the address",
+  "v.now": "now",
+  "v.ago1": "tomorrow",
+  "v.ago2": "9:30 AM",
+  "v.s5": "The visit and prescription",
+  "v.s5d": "The doctor records vitals and writes the prescription, all saved to the patient's file.",
+  "v.rxTitle": "Prescription · Dr. Sara Adel",
+  "v.rxFor": "Patient: Ahmed Mahmoud · 42 years",
+  "v.vit1": "BP 120/80",
+  "v.vit2": "Fasting sugar 160",
+  "v.vit3": "Pulse 78",
+  "v.m1": "Metformin 500 mg",
+  "v.m1d": "One tablet twice daily after meals · 30 days",
+  "v.m2": "Atorvastatin 20 mg",
+  "v.m2d": "One tablet at night · 30 days",
+  "v.m3": "Vitamin D 50,000 IU",
+  "v.m3d": "One capsule weekly · 8 weeks",
+  "v.sendRx": "Send to patient",
+  "v.saved": "Saved to the patient's file, invoice sent",
+  "v.s6": "Follow-up from home",
+  "v.s6d": "A reminder for every dose, and chat with the doctor during the follow-up period.",
+  "v.dose": "Dose time: Metformin 500",
+  "v.doseT": "Today 9:00 PM · after meals",
+  "v.taken": "Taken",
+  "v.endT": "All of this on one platform",
+  "v.endD": "For patients, doctors and nurses, in Arabic and English.",
   "nav.doctors": "For doctors",
   "cta.start": "Sign up",
   "hero.pill": "An Egyptian platform for clinics and home care",
@@ -399,6 +623,8 @@ const setLang = (lang) => {
       ? "LifeCare connects patients, doctors and nurses: appointments, medical records, prescriptions, medication reminders, chat and home nursing."
       : AR_DESC;
   langBtn.textContent = lang === "en" ? "ع" : "EN";
+  buildChapters();
+  syncThemeLabel();
   langBtn.setAttribute("aria-label", lang === "en" ? "التبديل للعربية" : "Switch to English");
   try { localStorage.setItem("lc-lang", lang); } catch (e) { /* storage unavailable */ }
 };
