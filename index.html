@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LifeCare | إدارة العيادات والرعاية الصحية</title>
+  <meta name="description" content="LifeCare منصة واحدة للمريض والطبيب والممرض: حجز مواعيد، ملف طبي كامل، روشتات وفواتير، تذكير بالأدوية، شات مع الطبيب، وتمريض منزلي." />
+  <meta name="theme-color" content="#0A2660" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <meta property="og:title" content="LifeCare | Smart Clinic Management" />
+  <meta property="og:description" content="حجز مواعيد، ملف طبي، روشتات، تذكير بالأدوية وتمريض منزلي في منصة واحدة." />
+  <meta property="og:image" content="assets/og.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12Z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8Z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></symbol>
+      <symbol id="i-steth" viewBox="0 0 24 24"><path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-1"/><circle cx="20" cy="11.5" r="2"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z"/><path d="M12 11v6M9 14h6"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9Z"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2.5v19l2.5-1.5 2.5 1.5 2-1.5 2 1.5 2.5-1.5 2.5 1.5v-19l-2.5 1.5L14 2.5l-2 1.5-2-1.5-2.5 1.5Z"/><path d="M9 9h6M9 13h6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol>
+      <symbol id="i-clinic" viewBox="0 0 24 24"><path d="M4 21.5V6a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 6v15.5M2.5 21.5h19"/><path d="M12 8v5M9.5 10.5h5M10 21.5v-4h4v4"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 3.5v17h17"/><path d="M7.5 15v-3M12 15V8M16.5 15v-5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main" data-i18n="skip">انتقل للمحتوى</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="LifeCare">
+        <img src="assets/mark.webp" alt="" width="44" height="34" />
+        <img src="assets/wordmark.webp" alt="LifeCare" width="120" height="26" class="brand-word" />
+      </a>
+      <nav class="main-nav" aria-label="القائمة الرئيسية" id="mainNav">
+        <a href="#roles" data-i18n="nav.roles">لمين LifeCare؟</a>
+        <a href="#journey" data-i18n="nav.journey">رحلة المريض</a>
+        <a href="#record" data-i18n="nav.record">الملف الطبي</a>
+        <a href="#nursing" data-i18n="nav.nursing">التمريض المنزلي</a>
+        <a href="#faq" data-i18n="nav.faq">أسئلة شائعة</a>
+      </nav>
+      <div class="header-actions">
+        <button class="lang-toggle" type="button" id="langToggle" aria-label="Switch to English">EN</button>
+        <a class="btn btn-ghost" data-app="/login" data-i18n="cta.login">تسجيل الدخول</a>
+        <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="القائمة">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 data-i18n="hero.title">العيادة، المريض، والممرض.<br />على نفس الصفحة.</h1>
+          <p class="lead" data-i18n="hero.lead">LifeCare بيربط المريض بالطبيب والممرض في منصة واحدة: حجز المواعيد، الملف الطبي، الروشتات والفواتير، والمتابعة بعد الكشف، بالعربي والإنجليزي.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" data-app="/pages/patient-signup" data-i18n="cta.patient">احجز كمريض</a>
+            <a class="btn btn-outline" data-app="/pages/doctor-signup" data-i18n="cta.doctor">سجّل عيادتك</a>
+          </div>
+          <p class="hero-note" data-i18n="hero.note">التسجيل برقم الموبايل وكود تحقق، أو بحساب جوجل.</p>
+        </div>
+
+        <!-- Live booking walkthrough -->
+        <div class="hero-demo" aria-label="مثال لحجز موعد" role="img">
+          <div class="demo-card">
+            <div class="demo-doctor">
+              <div class="avatar" aria-hidden="true" data-i18n="demo.avatar">س</div>
+              <div>
+                <p class="demo-name" data-i18n="demo.name">د. سارة عادل</p>
+                <p class="demo-meta" data-i18n="demo.meta">باطنة وسكر · عيادة المعادي</p>
+              </div>
+              <span class="rating"><svg><use href="#i-star"/></svg>4.9</span>
+            </div>
+            <p class="demo-label" data-i18n="demo.day">الأحد 14 ديسمبر</p>
+            <div class="slots">
+              <span class="slot taken">10:00</span>
+              <span class="slot" id="slotPick">10:30</span>
+              <span class="slot">11:00</span>
+              <span class="slot">11:30</span>
+              <span class="slot taken">12:00</span>
+              <span class="slot">12:30</span>
+            </div>
+            <div class="demo-confirm" id="demoConfirm">
+              <svg><use href="#i-check"/></svg>
+              <span data-i18n="demo.confirm">تم إرسال طلب الحجز للطبيب</span>
+            </div>
+          </div>
+
+          <div class="toast toast-doctor" id="toastDoctor">
+            <span class="toast-icon"><svg><use href="#i-steth"/></svg></span>
+            <div>
+              <p class="toast-title" data-i18n="demo.t1">د. سارة قبلت طلبك</p>
+              <p class="toast-sub" data-i18n="demo.t1s">الأحد 10:30 ص · عيادة المعادي</p>
+            </div>
+          </div>
+          <div class="toast toast-reminder" id="toastReminder">
+            <span class="toast-icon green"><svg><use href="#i-bell"/></svg></span>
+            <div>
+              <p class="toast-title" data-i18n="demo.t2">تذكير: موعدك بكرة الساعة 10:30</p>
+              <p class="toast-sub" data-i18n="demo.t2s">وبعد الكشف: تذكير بمواعيد الدوا</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROLES -->
+    <section class="roles" id="roles">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="roles.title">كل واحد يلاقي اللي محتاجه</h2>
+          <p data-i18n="roles.lead">اختار دورك وشوف LifeCare بيعملك إيه.</p>
+        </div>
+
+        <div class="role-tabs" role="tablist" aria-label="الأدوار">
+          <button role="tab" aria-selected="true" aria-controls="panel-patient" id="tab-patient" data-role="patient"><svg><use href="#i-users"/></svg><span data-i18n="roles.patient">مريض</span></button>
+          <button role="tab" aria-selected="false" aria-controls="panel-doctor" id="tab-doctor" data-role="doctor" tabindex="-1"><svg><use href="#i-steth"/></svg><span data-i18n="roles.doctor">طبيب</span></button>
+          <button role="tab" aria-selected="false" aria-controls="panel-nurse" id="tab-nurse" data-role="nurse" tabindex="-1"><svg><use href="#i-home"/></svg><span data-i18n="roles.nurse">ممرض</span></button>
+        </div>
+
+        <div class="role-panel" role="tabpanel" id="panel-patient" aria-labelledby="tab-patient">
+          <div class="role-copy">
+            <h3 data-i18n="p.title">دكتورك، مواعيدك، وملفك الطبي في جيبك</h3>
+            <ul class="feature-list">
+              <li><svg><use href="#i-search"/></svg><div><strong data-i18n="p.f1">ابحث عن طبيب</strong><span data-i18n="p.f1d">بالتخصص والمكان والتقييم، واحفظ أطباءك المفضلين.</span></div></li>
+              <li><svg><use href="#i-calendar"/></svg><div><strong data-i18n="p.f2">احجز في المواعيد المتاحة فعلًا</strong><span data-i18n="p.f2d">مواعيد كل عيادة قدامك، وتابع حالة طلبك من غير تليفونات.</span></div></li>
+              <li><svg><use href="#i-pill"/></svg><div><strong data-i18n="p.f3">تذكير بالأدوية والمواعيد</strong><span data-i18n="p.f3d">إشعار قبل الموعد، وتذكير بكل جرعة حسب الروشتة.</span></div></li>
+              <li><svg><use href="#i-users"/></svg><div><strong data-i18n="p.f4">ملف لكل أفراد العيلة</strong><span data-i18n="p.f4d">ضيف أولادك أو والديك واحجز لهم من نفس الحساب.</span></div></li>
+              <li><svg><use href="#i-chat"/></svg><div><strong data-i18n="p.f5">كلّم طبيبك</strong><span data-i18n="p.f5d">شات مع الطبيب بعد الكشف: رسائل، صور، ورسايل صوتية.</span></div></li>
+            </ul>
+            <a class="btn btn-primary" data-app="/pages/patient-signup" data-i18n="cta.patientSignup">أنشئ حساب مريض</a>
+          </div>
+          <div class="role-visual" aria-hidden="true">
+            <div class="mini-list">
+              <p class="mini-head" data-i18n="p.v.head">مواعيدي القادمة</p>
+              <div class="mini-row"><span class="dot blue"></span><div><b data-i18n="p.v.r1">د. سارة عادل · باطنة</b><small data-i18n="p.v.r1s">الأحد 10:30 ص</small></div><em class="tag ok" data-i18n="st.confirmed">مؤكد</em></div>
+              <div class="mini-row"><span class="dot green"></span><div><b data-i18n="p.v.r2">د. كريم نبيل · أطفال</b><small data-i18n="p.v.r2s">لـ يوسف (ابني) · الثلاثاء 6:00 م</small></div><em class="tag wait" data-i18n="st.pending">قيد المراجعة</em></div>
+              <div class="mini-row"><span class="dot navy"></span><div><b data-i18n="p.v.r3">جرعة: ميتفورمين 500</b><small data-i18n="p.v.r3s">النهارده 9:00 م</small></div><em class="tag" data-i18n="st.reminder">تذكير</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-panel" role="tabpanel" id="panel-doctor" aria-labelledby="tab-doctor" hidden>
+          <div class="role-copy">
+            <h3 data-i18n="d.title">إدارة العيادة من غير ورق ولا دفاتر</h3>
+            <ul class="feature-list">
+              <li><svg><use href="#i-clinic"/></svg><div><strong data-i18n="d.f1">أكتر من عيادة في حساب واحد</strong><span data-i18n="d.f1d">لكل عيادة عنوانها وخدماتها وأسعارها.</span></div></li>
+              <li><svg><use href="#i-clock"/></svg><div><strong data-i18n="d.f2">مواعيد بتتولّد لوحدها</strong><span data-i18n="d.f2d">حدد أيام وساعات الشغل ومدة الكشف، والنظام يعمل المواعيد. والإجازات بتتقفل بضغطة.</span></div></li>
+              <li><svg><use href="#i-calendar"/></svg><div><strong data-i18n="d.f3">طلبات الحجز في مكان واحد</strong><span data-i18n="d.f3d">اقبل أو ارفض، والمريض يوصله إشعار فورًا.</span></div></li>
+              <li><svg><use href="#i-file"/></svg><div><strong data-i18n="d.f4">روشتة وفاتورة بعد كل كشف</strong><span data-i18n="d.f4d">اختار الأدوية من القائمة، وسجّل العلامات الحيوية والتقارير في ملف المريض.</span></div></li>
+              <li><svg><use href="#i-star"/></svg><div><strong data-i18n="d.f5">بروفايل يعرّف المرضى بيك</strong><span data-i18n="d.f5d">المؤهلات والخبرات والشهادات والتقييمات، وتقدر ترد على كل تقييم.</span></div></li>
+            </ul>
+            <a class="btn btn-primary" data-app="/pages/doctor-signup" data-i18n="cta.doctorSignup">سجّل كطبيب</a>
+          </div>
+          <div class="role-visual" aria-hidden="true">
+            <div class="mini-list">
+              <p class="mini-head" data-i18n="d.v.head">طلبات النهارده · عيادة المعادي</p>
+              <div class="mini-row"><span class="dot blue"></span><div><b data-i18n="d.v.r1">أحمد محمود</b><small data-i18n="d.v.r1s">كشف جديد · 10:30 ص</small></div><span class="mini-actions"><i class="accept" data-i18n="d.v.accept">قبول</i><i data-i18n="d.v.reject">رفض</i></span></div>
+              <div class="mini-row"><span class="dot green"></span><div><b data-i18n="d.v.r2">منى سمير</b><small data-i18n="d.v.r2s">استشارة · 11:00 ص</small></div><em class="tag ok" data-i18n="st.confirmed">مؤكد</em></div>
+              <div class="mini-row"><span class="dot navy"></span><div><b data-i18n="d.v.r3">روشتة #2418</b><small data-i18n="d.v.r3s">3 أدوية · اتبعتت للمريض</small></div><em class="tag" data-i18n="st.sent">اتبعتت</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-panel" role="tabpanel" id="panel-nurse" aria-labelledby="tab-nurse" hidden>
+          <div class="role-copy">
+            <h3 data-i18n="n.title">خدماتك التمريضية توصل للي محتاجها</h3>
+            <ul class="feature-list">
+              <li><svg><use href="#i-home"/></svg><div><strong data-i18n="n.f1">اعرض خدماتك وأسعارها</strong><span data-i18n="n.f1d">حقن، غيار على الجروح، رعاية كبار السن، متابعة بعد العمليات.</span></div></li>
+              <li><svg><use href="#i-bell"/></svg><div><strong data-i18n="n.f2">استقبل الطلبات بإشعار</strong><span data-i18n="n.f2d">كل طلب فيه الخدمة والعنوان والوقت المطلوب.</span></div></li>
+              <li><svg><use href="#i-check"/></svg><div><strong data-i18n="n.f3">تابع كل طلب لحد ما يخلص</strong><span data-i18n="n.f3d">من القبول للتنفيذ، والمريض شايف الحالة أول بأول.</span></div></li>
+            </ul>
+            <a class="btn btn-primary" data-app="/pages/nurse-signup" data-i18n="cta.nurseSignup">سجّل كممرض</a>
+          </div>
+          <div class="role-visual" aria-hidden="true">
+            <div class="mini-list">
+              <p class="mini-head" data-i18n="n.v.head">طلبات التمريض</p>
+              <div class="mini-row"><span class="dot green"></span><div><b data-i18n="n.v.r1">غيار على جرح · مدينة نصر</b><small data-i18n="n.v.r1s">النهارده 5:00 م</small></div><span class="mini-actions"><i class="accept" data-i18n="d.v.accept">قبول</i><i data-i18n="d.v.reject">رفض</i></span></div>
+              <div class="mini-row"><span class="dot blue"></span><div><b data-i18n="n.v.r2">حقن وريدي · المعادي</b><small data-i18n="n.v.r2s">بكرة 10:00 ص</small></div><em class="tag ok" data-i18n="st.accepted">مقبول</em></div>
+              <div class="mini-row"><span class="dot navy"></span><div><b data-i18n="n.v.r3">رعاية مسنين · الزمالك</b><small data-i18n="n.v.r3s">الخميس · 4 ساعات</small></div><em class="tag" data-i18n="st.done">تم</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY (a real sequence) -->
+    <section class="journey" id="journey">
+      <div class="wrap">
+        <div class="section-head light">
+          <h2 data-i18n="j.title">من أول بحث لحد آخر جرعة</h2>
+          <p data-i18n="j.lead">الزيارة مش بتخلص عند باب العيادة. ده اللي بيحصل في كل خطوة.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="step-n">1</span><h3 data-i18n="j.s1">بيلاقي الطبيب</h3><p data-i18n="j.s1d">بحث بالتخصص والمنطقة، وتقييمات مرضى حقيقيين.</p></li>
+          <li><span class="step-n">2</span><h3 data-i18n="j.s2">بيحجز ويستنى القبول</h3><p data-i18n="j.s2d">يختار ميعاد فاضي، والطبيب يقبل الطلب من لوحته.</p></li>
+          <li><span class="step-n">3</span><h3 data-i18n="j.s3">بيوصله تذكير</h3><p data-i18n="j.s3d">إشعار على الموبايل والمتصفح قبل الموعد.</p></li>
+          <li><span class="step-n">4</span><h3 data-i18n="j.s4">بيكشف ويستلم الروشتة</h3><p data-i18n="j.s4d">الروشتة والفاتورة والتقارير بتتحفظ في ملفه.</p></li>
+          <li><span class="step-n">5</span><h3 data-i18n="j.s5">بيتابع من البيت</h3><p data-i18n="j.s5d">تذكير بالأدوية، وشات مع الطبيب، وتقييم للزيارة.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- MEDICAL RECORD -->
+    <section class="record" id="record">
+      <div class="wrap record-grid">
+        <div class="record-copy">
+          <h2 data-i18n="r.title">ملف طبي واحد بدل شنطة ورق</h2>
+          <p data-i18n="r.lead">كل زيارة بتضيف للملف. الطبيب يشوف التاريخ المرضي قبل ما يكتب الروشتة، والمريض يرجع لأي تقرير وقت ما يحب.</p>
+        </div>
+        <div class="record-sheet" aria-label="محتويات الملف الطبي">
+          <div class="sheet-head">
+            <img src="assets/mark.webp" alt="" width="34" height="26" />
+            <div><b data-i18n="r.patient">ملف المريض</b><small data-i18n="r.patientSub">أحمد محمود · 42 سنة</small></div>
+          </div>
+          <dl class="sheet-rows">
+            <div><dt><svg><use href="#i-pulse"/></svg><span data-i18n="r.vitals">العلامات الحيوية</span></dt><dd data-i18n="r.vitalsD">الضغط، السكر، النبض، الوزن، بتاريخها</dd></div>
+            <div><dt><svg><use href="#i-file"/></svg><span data-i18n="r.disease">التاريخ المرضي</span></dt><dd data-i18n="r.diseaseD">الأمراض المزمنة وتاريخ التشخيص</dd></div>
+            <div><dt><svg><use href="#i-plus"/></svg><span data-i18n="r.surgery">العمليات</span></dt><dd data-i18n="r.surgeryD">نوع العملية، تاريخها، ونتيجتها</dd></div>
+            <div><dt><svg><use href="#i-pill"/></svg><span data-i18n="r.meds">الأدوية</span></dt><dd data-i18n="r.medsD">الأدوية الحالية والسابقة ومواعيدها</dd></div>
+            <div><dt><svg><use href="#i-receipt"/></svg><span data-i18n="r.rx">الروشتات والفواتير</span></dt><dd data-i18n="r.rxD">كل روشتة وفاتورة من كل زيارة</dd></div>
+            <div><dt><svg><use href="#i-chart"/></svg><span data-i18n="r.reports">التقارير والتحاليل</span></dt><dd data-i18n="r.reportsD">ملفات PDF تتحمّل في أي وقت</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- NURSING -->
+    <section class="nursing" id="nursing">
+      <div class="wrap nursing-grid">
+        <div class="nursing-mark" aria-hidden="true"><img src="assets/mark.webp" alt="" width="331" height="256" loading="lazy" /></div>
+        <div>
+          <h2 data-i18n="nu.title">ممرض لحد باب البيت</h2>
+          <p class="nursing-lead" data-i18n="nu.lead">اطلب خدمة تمريض منزلية من ممرضين مسجّلين على المنصة، وحدد الوقت والعنوان، وتابع الطلب من التطبيق.</p>
+          <ul class="chips">
+            <li data-i18n="nu.c1">حقن وتركيب كانيولا</li>
+            <li data-i18n="nu.c2">غيار على الجروح</li>
+            <li data-i18n="nu.c3">رعاية كبار السن</li>
+            <li data-i18n="nu.c4">متابعة بعد العمليات</li>
+            <li data-i18n="nu.c5">قياس العلامات الحيوية</li>
+          </ul>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" data-app="/pages/patient-signup" data-i18n="cta.requestNurse">اطلب ممرض</a>
+            <a class="btn btn-outline" data-app="/pages/nurse-signup" data-i18n="cta.joinNurse">انضم كممرض</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORM -->
+    <section class="platform" id="platform">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="pl.title">تفاصيل بتفرق في الاستخدام اليومي</h2>
+        </div>
+        <ul class="platform-list">
+          <li><svg><use href="#i-chat"/></svg><h3 data-i18n="pl.f1">شات لحظي</h3><p data-i18n="pl.f1d">رسائل نصية وصور وملفات ورسايل صوتية بين المريض والطبيب.</p></li>
+          <li><svg><use href="#i-bell"/></svg><h3 data-i18n="pl.f2">إشعارات فورية</h3><p data-i18n="pl.f2d">قبول الحجز، الروشتة الجديدة، الفاتورة، والرسايل، على الموبايل والمتصفح.</p></li>
+          <li><svg><use href="#i-globe"/></svg><h3 data-i18n="pl.f3">عربي وإنجليزي</h3><p data-i18n="pl.f3d">الواجهة والإشعارات باللغة اللي تختارها.</p></li>
+          <li><svg><use href="#i-clock"/></svg><h3 data-i18n="pl.f4">مهام بتشتغل لوحدها</h3><p data-i18n="pl.f4d">توليد المواعيد كل يوم، وتذكير المواعيد والأدوية في وقتها.</p></li>
+          <li><svg><use href="#i-chart"/></svg><h3 data-i18n="pl.f5">لوحة تحكم للإدارة</h3><p data-i18n="pl.f5d">مؤشرات المنصة، وإدارة الأطباء والممرضين والتخصصات والأدوية.</p></li>
+          <li><svg><use href="#i-check"/></svg><h3 data-i18n="pl.f6">دخول سهل</h3><p data-i18n="pl.f6d">برقم الموبايل وكود تحقق، بالإيميل، أو بحساب جوجل.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="wrap faq-grid">
+        <h2 data-i18n="f.title">أسئلة شائعة</h2>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="f.q1">أسجّل إزاي كطبيب؟</summary>
+            <p data-i18n="f.a1">من «سجّل عيادتك» تدخل رقم موبايلك وتأكده بكود التحقق، وبعدين تكمّل بياناتك وتخصصك ورخصة مزاولة المهنة. بعدها تضيف عياداتك ومواعيدك.</p>
+          </details>
+          <details>
+            <summary data-i18n="f.q2">أقدر أحجز لحد من عيلتي؟</summary>
+            <p data-i18n="f.a2">أيوه. تضيف أفراد عيلتك في حسابك، وتختار الحجز لمين وقت ما تحجز، ولكل واحد ملفه الطبي.</p>
+          </details>
+          <details>
+            <summary data-i18n="f.q3">الطبيب لازم يقبل الحجز؟</summary>
+            <p data-i18n="f.a3">أيوه. الحجز بيوصل للطبيب كطلب، وأول ما يقبله أو يرفضه بيوصلك إشعار.</p>
+          </details>
+          <details>
+            <summary data-i18n="f.q4">التطبيق بيدعم اللغة الإنجليزية؟</summary>
+            <p data-i18n="f.a4">أيوه. تقدر تبدّل بين العربي والإنجليزي في أي وقت، والإشعارات بتوصلك بنفس اللغة.</p>
+          </details>
+          <details>
+            <summary data-i18n="f.q5">أقدر أدير أكتر من عيادة؟</summary>
+            <p data-i18n="f.a5">أيوه. كل عيادة ليها مواعيدها وخدماتها وأسعارها، والطلبات بتظهر لك متقسمة حسب العيادة.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final">
+      <div class="wrap final-inner">
+        <img src="assets/logo.webp" alt="LifeCare — Smart Clinic Management" width="635" height="520" loading="lazy" class="final-logo" />
+        <div>
+          <h2 data-i18n="fin.title">ابدأ النهارده</h2>
+          <p data-i18n="fin.lead">إنشاء الحساب بياخد دقيقتين. اختار الطريقة اللي تناسبك.</p>
+          <div class="final-ctas">
+            <a class="btn btn-primary" data-app="/pages/patient-signup" data-i18n="cta.patient">احجز كمريض</a>
+            <a class="btn btn-outline" data-app="/pages/doctor-signup" data-i18n="cta.doctor">سجّل عيادتك</a>
+            <a class="btn btn-outline" data-app="/pages/nurse-signup" data-i18n="cta.joinNurse">انضم كممرض</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div class="footer-brand">
+        <img src="assets/mark.webp" alt="" width="40" height="31" loading="lazy" />
+        <p><b>LifeCare</b><span data-i18n="foot.tag">Smart Clinic Management</span></p>
+      </div>
+      <nav class="footer-nav" aria-label="روابط">
+        <a data-app="/login" data-i18n="cta.login">تسجيل الدخول</a>
+        <a href="#roles" data-i18n="nav.roles">لمين LifeCare؟</a>
+        <a href="#nursing" data-i18n="nav.nursing">التمريض المنزلي</a>
+        <a href="#faq" data-i18n="nav.faq">أسئلة شائعة</a>
+      </nav>
+      <p class="footer-copy"><span dir="ltr">© <span id="year"></span> LifeCare</span> · <span data-i18n="foot.copy">جميع الحقوق محفوظة</span><span class="powered">Powered by TechX</span></p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
