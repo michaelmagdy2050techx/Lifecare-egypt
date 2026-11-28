@@ -33,17 +33,58 @@ nav.querySelectorAll("a").forEach((a) =>
 );
 
 /* ---------- Hero: one booking sequence on load ---------- */
-const demo = document.querySelector(".hero-demo");
+const stage = document.querySelector(".stage");
 const slot = document.getElementById("slotPick");
 const playDemo = () => {
   slot.classList.add("picked");
-  demo.classList.add("play");
+  stage.classList.add("play");
 };
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   playDemo();
 } else {
   setTimeout(playDemo, 700);
 }
+
+/* ---------- Hero search: opens the system's doctor search ---------- */
+document.getElementById("heroSearch").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const params = new URLSearchParams();
+  const spec = document.getElementById("hsSpecialty");
+  const area = document.getElementById("hsArea").value.trim();
+  if (spec.value || spec.selectedIndex > 0) params.set("specialty", spec.options[spec.selectedIndex].text);
+  if (area) params.set("area", area);
+  const qs = params.toString();
+  window.location.href = APP_URL.replace(/\/$/, "") + "/patient/search-doctor" + (qs ? "?" + qs : "");
+});
+
+/* ---------- Doctor week view (illustrative) ---------- */
+const WEEK = {
+  ar: { days: ["سبت", "أحد", "اتنين", "تلات", "أربع", "خميس"], dates: ["13", "14", "15", "16", "17", "18"] },
+  en: { days: ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu"], dates: ["13", "14", "15", "16", "17", "18"] },
+};
+const TIMES = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "1:00"];
+// b = booked, b2 = booked (new), f = free, o = day off
+const PATTERN = [
+  "bbfbbfb", "bbbb2fbf", "ooooooo", "bfbbffb", "bbbbfbb", "fbffbff",
+];
+const renderWeek = (lang) => {
+  const grid = document.getElementById("weekGrid");
+  if (!grid) return;
+  const w = WEEK[lang] || WEEK.ar;
+  let html = "<span></span>";
+  w.days.forEach((d, i) => { html += `<span class="wk-day">${d}<small>${w.dates[i]}</small></span>`; });
+  TIMES.forEach((t, r) => {
+    html += `<span class="wk-time">${t}</span>`;
+    PATTERN.forEach((col) => {
+      const cells = col.replace("b2", "n");
+      const c = cells[r] || "f";
+      const cls = c === "b" ? "b" : c === "n" ? "b2" : c === "o" ? "off" : "";
+      html += `<span class="wk-cell ${cls}"></span>`;
+    });
+  });
+  grid.innerHTML = html;
+};
+renderWeek("ar");
 
 /* ---------- Role tabs (arrow keys supported) ---------- */
 const tabs = [...document.querySelectorAll('.role-tabs [role="tab"]')];
@@ -76,10 +117,114 @@ tabs.forEach((tab, i) => {
 
 /* ---------- Language: Arabic (default, from the HTML) / English ---------- */
 const EN = {
+  "nav.doctors": "For doctors",
+  "cta.start": "Sign up",
+  "hero.pill": "An Egyptian platform for clinics and home care",
+  "search.specLabel": "Specialty",
+  "search.areaLabel": "Area",
+  "search.any": "All specialties",
+  "search.area": "Area",
+  "search.go": "Find a doctor",
+  "hero.iam": "I'm a:",
+  "spec.internal": "Internal medicine",
+  "spec.peds": "Paediatrics",
+  "spec.dental": "Dentistry",
+  "spec.derm": "Dermatology",
+  "spec.ortho": "Orthopaedics",
+  "spec.obgyn": "Obstetrics & gynaecology",
+  "spec.cardio": "Cardiology",
+  "spec.ent": "ENT",
+  "spec.eye": "Ophthalmology",
+  "spec.neuro": "Neurology",
+  "spec.uro": "Urology",
+  "spec.psych": "Psychiatry",
+  "st.dash": "Doctor dashboard · Sunday 14 December",
+  "st.k1": "today",
+  "st.k2": "new requests",
+  "st.k3": "prescriptions",
+  "st.a1": "Mona Samir · Follow-up",
+  "st.a2": "Karim Adel · New visit",
+  "st.a3": "Ahmed Mahmoud · New visit",
+  "st.a4": "Salma Youssef · Consultation",
+  "st.now": "Now",
+  "st.new": "New request",
+  "demo.spec": "Internal medicine & diabetes",
+  "demo.book": "Confirm booking",
+  "demo.t0": "New booking request",
+  "demo.t0s": "Ahmed Mahmoud · 10:30 AM",
+  "fact.1": "Book times that are actually free",
+  "fact.2": "Automatic notifications and reminders",
+  "fact.3": "A medical record for the whole family",
+  "fact.4": "Arabic and English",
+  "ds.title": "Your clinic's whole week on one screen",
+  "ds.lead": "Set your working hours once. The system generates slots every day, closes your days off, and brings you every booking request as soon as it arrives.",
+  "ds.clinic": "Maadi clinic",
+  "ds.booked": "Booked",
+  "ds.free": "Free",
+  "ds.off": "Day off",
+  "ds.p1": "Visit length and breaks",
+  "ds.p1d": "Set how long each visit takes and the time after it, and slots are split accordingly.",
+  "ds.p2": "Exceptions and days off",
+  "ds.p2d": "A day off or different hours? Add an exception and the slots adjust on their own.",
+  "ds.p3": "Services and prices per clinic",
+  "ds.p3d": "Visit, consultation or extra services, all shown on the invoice.",
+  "ds.p4": "Your patients and their history",
+  "ds.p4d": "A list of every patient you've seen, with each one's file.",
+  "sp.title": "Every specialty in one place",
+  "sp.lead": "Pick a specialty and see nearby doctors and their open slots.",
+  "ch.online": "Online now",
+  "ch.m1": "Doctor, my fasting sugar today is 160. Should I keep the same dose?",
+  "ch.m2": "Take one pill in the morning and one at night, and send me the reading in a week.",
+  "ch.m3": "HbA1c_test.pdf",
+  "ch.title": "Follow-up after the visit, without leaving home",
+  "ch.lead": "After a visit, a chat opens between patient and doctor for the follow-up period. A question about a dose, a photo of a test, or a voice note, all saved with the visit.",
+  "ch.t1": "Text, photos, files and voice notes",
+  "ch.t2": "An instant notification for every new message, on mobile and in the browser",
+  "ch.t3": "The chat closes on its own when the follow-up period ends",
+  "ch.t4": "You can block any user who bothers you",
+  "cmp.title": "A clinic day before and after LifeCare",
+  "cmp.h0": "Task",
+  "cmp.h1": "Without LifeCare",
+  "cmp.h2": "With LifeCare",
+  "cmp.r1": "Booking",
+  "cmp.r1a": "Phone calls all day and a paper ledger",
+  "cmp.r1b": "Online booking requests for free slots only",
+  "cmp.r2": "No-shows",
+  "cmp.r2a": "Empty slots with no warning",
+  "cmp.r2b": "An automatic reminder before the visit",
+  "cmp.r3": "Prescription",
+  "cmp.r3a": "Handwritten paper that gets lost",
+  "cmp.r3b": "An electronic prescription saved to the patient's file",
+  "cmp.r4": "Medical history",
+  "cmp.r4a": "The patient remembers or brings papers",
+  "cmp.r4b": "Conditions, surgeries, medicines and tests on one screen",
+  "cmp.r5": "Follow-up",
+  "cmp.r5a": "The doctor's personal mobile number",
+  "cmp.r5b": "A follow-up chat that closes after a set time",
+  "ob.title": "Your clinic on LifeCare in four steps",
+  "ob.lead": "Nothing to install. All you need is a phone or a computer.",
+  "ob.s1": "Sign up and confirm your number",
+  "ob.s1d": "Your mobile number and a code sent by SMS.",
+  "ob.s2": "Complete your profile",
+  "ob.s2d": "Specialty, qualifications and a photo of your practice licence.",
+  "ob.s3": "Add your clinic and services",
+  "ob.s3d": "Address, services and the price of each.",
+  "ob.s4": "Set your working hours",
+  "ob.s4d": "Days, hours and visit length, and the slots generate themselves.",
+  "f.lead": "If your question isn't here, log in and message us from inside the platform.",
+  "f.q6": "If I take a day off, are bookings closed?",
+  "f.a6": "Yes. Add an exception for the days or hours you won't work, and those slots won't show to patients.",
+  "f.q7": "How do medication reminders work?",
+  "f.a7": "When the doctor writes a prescription, or you add a medicine with its dose and times to your file, you get a notification at every dose.",
+  "f.q8": "How do I request a nurse at home?",
+  "f.a8": "From your patient account, choose the nursing service, time and address. The nurse receives and accepts the request, and you follow its status in the app.",
+  "foot.about": "A platform that connects patients with doctors and nurses: booking, medical records, prescriptions and follow-up.",
+  "foot.patients": "For patients",
+  "foot.pros": "For doctors & nurses",
+  "foot.site": "Site",
   skip: "Skip to content",
   "nav.roles": "Who it's for",
   "nav.journey": "Patient journey",
-  "nav.record": "Medical record",
   "nav.nursing": "Home nursing",
   "nav.faq": "FAQ",
   "cta.login": "Log in",
@@ -90,18 +235,13 @@ const EN = {
   "cta.nurseSignup": "Sign up as a nurse",
   "cta.requestNurse": "Request a nurse",
   "cta.joinNurse": "Join as a nurse",
-  "hero.title": "Clinic, patient and nurse.<br />On the same page.",
-  "hero.lead": "LifeCare connects patients with doctors and nurses on one platform: appointments, medical records, prescriptions and invoices, and follow-up after the visit, in Arabic and English.",
-  "hero.note": "Sign up with your mobile number and a verification code, or with Google.",
+  "hero.title": "Connected care,<br />from first booking to last dose.",
+  "hero.lead": "LifeCare brings patients, doctors and nurses together on one platform: appointments, medical records, prescriptions and invoices, and follow-up after the visit, in Arabic and English.",
   "demo.avatar": "S",
   "demo.name": "Dr. Sara Adel",
-  "demo.meta": "Internal medicine & diabetes · Maadi clinic",
   "demo.day": "Sunday, 14 December",
-  "demo.confirm": "Booking request sent to the doctor",
   "demo.t1": "Dr. Sara accepted your request",
-  "demo.t1s": "Sunday 10:30 AM · Maadi clinic",
-  "demo.t2": "Reminder: your appointment is tomorrow at 10:30",
-  "demo.t2s": "After the visit: reminders for every dose",
+  "demo.t1s": "We'll remind you a day before",
   "roles.title": "Everyone finds what they need",
   "roles.lead": "Pick your role and see what LifeCare does for you.",
   "roles.patient": "Patient",
@@ -234,6 +374,8 @@ const AR = {};
 document.querySelectorAll("[data-i18n]").forEach((el) => {
   if (!(el.dataset.i18n in AR)) AR[el.dataset.i18n] = el.innerHTML;
 });
+const AR_PH = {};
+document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { AR_PH[el.dataset.i18nPlaceholder] = el.placeholder; });
 const AR_TITLE = document.title;
 const AR_DESC = document.querySelector('meta[name="description"]').content;
 
@@ -246,6 +388,11 @@ const setLang = (lang) => {
     const v = dict[el.dataset.i18n];
     if (v !== undefined) el.innerHTML = v;
   });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const v = (lang === "en" ? EN : AR_PH)[el.dataset.i18nPlaceholder];
+    if (v !== undefined) el.placeholder = v;
+  });
+  renderWeek(lang);
   document.title = lang === "en" ? "LifeCare | Smart Clinic Management" : AR_TITLE;
   document.querySelector('meta[name="description"]').content =
     lang === "en"
