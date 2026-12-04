@@ -76,7 +76,7 @@
         <button class="theme-toggle" type="button" id="themeToggle" aria-label="الوضع الداكن"><svg class="i-moon"><use href="#i-moon"/></svg><svg class="i-sun"><use href="#i-sun"/></svg></button>
         <button class="lang-toggle" type="button" id="langToggle" aria-label="Switch to English">EN</button>
         <a class="btn btn-ghost" data-app="/login" data-i18n="cta.login">تسجيل الدخول</a>
-        <a class="btn btn-primary btn-sm header-cta" data-app="/pages/patient-signup" data-i18n="cta.start">أنشئ حساب</a>
+        <a class="btn btn-primary btn-sm header-cta" data-app="/register" data-i18n="cta.start">أنشئ حساب</a>
         <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="القائمة">
           <span></span><span></span>
         </button>
@@ -122,9 +122,9 @@
 
           <div class="hero-roles">
             <span data-i18n="hero.iam">أنا:</span>
-            <a data-app="/pages/patient-signup"><svg><use href="#i-users"/></svg><span data-i18n="roles.patient">مريض</span></a>
-            <a data-app="/pages/doctor-signup"><svg><use href="#i-steth"/></svg><span data-i18n="roles.doctor">طبيب</span></a>
-            <a data-app="/pages/nurse-signup"><svg><use href="#i-home"/></svg><span data-i18n="roles.nurse">ممرض</span></a>
+            <a data-app="/register"><svg><use href="#i-users"/></svg><span data-i18n="roles.patient">مريض</span></a>
+            <a data-app="/register"><svg><use href="#i-steth"/></svg><span data-i18n="roles.doctor">طبيب</span></a>
+            <a data-app="/register"><svg><use href="#i-home"/></svg><span data-i18n="roles.nurse">ممرض</span></a>
           </div>
         </div>
 
@@ -311,8 +311,8 @@
         </div>
 
         <div class="demo-ctas">
-          <a class="btn btn-primary" data-app="/pages/patient-signup" data-i18n="cta.patient">احجز كمريض</a>
-          <a class="btn btn-outline" data-app="/pages/doctor-signup" data-i18n="cta.doctor">سجّل عيادتك</a>
+          <a class="btn btn-primary" data-app="/register" data-i18n="cta.patient">احجز كمريض</a>
+          <a class="btn btn-outline" data-app="/register" data-i18n="cta.doctor">سجّل عيادتك</a>
         </div>
       </div>
     </section>
@@ -341,7 +341,7 @@
               <li><svg><use href="#i-users"/></svg><div><strong data-i18n="p.f4">ملف لكل أفراد العيلة</strong><span data-i18n="p.f4d">ضيف أولادك أو والديك واحجز لهم من نفس الحساب.</span></div></li>
               <li><svg><use href="#i-chat"/></svg><div><strong data-i18n="p.f5">كلّم طبيبك</strong><span data-i18n="p.f5d">شات مع الطبيب بعد الكشف: رسائل، صور، ورسايل صوتية.</span></div></li>
             </ul>
-            <a class="btn btn-primary" data-app="/pages/patient-signup" data-i18n="cta.patientSignup">أنشئ حساب مريض</a>
+            <a class="btn btn-primary" data-app="/register" data-i18n="cta.patientSignup">أنشئ حساب مريض</a>
           </div>
           <div class="role-visual" aria-hidden="true">
             <div class="mini-list">
@@ -363,7 +363,7 @@
               <li><svg><use href="#i-file"/></svg><div><strong data-i18n="d.f4">روشتة وفاتورة بعد كل كشف</strong><span data-i18n="d.f4d">اختار الأدوية من القائمة، وسجّل العلامات الحيوية والتقارير في ملف المريض.</span></div></li>
               <li><svg><use href="#i-star"/></svg><div><strong data-i18n="d.f5">بروفايل يعرّف المرضى بيك</strong><span data-i18n="d.f5d">المؤهلات والخبرات والشهادات والتقييمات، وتقدر ترد على كل تقييم.</span></div></li>
             </ul>
-            <a class="btn btn-primary" data-app="/pages/doctor-signup" data-i18n="cta.doctorSignup">سجّل كطبيب</a>
+            <a class="btn btn-primary" data-app="/register" data-i18n="cta.doctorSignup">سجّل كطبيب</a>
           </div>
           <div class="role-visual" aria-hidden="true">
             <div class="mini-list">
@@ -383,7 +383,7 @@
               <li><svg><use href="#i-bell"/></svg><div><strong data-i18n="n.f2">استقبل الطلبات بإشعار</strong><span data-i18n="n.f2d">كل طلب فيه الخدمة والعنوان والوقت المطلوب.</span></div></li>
               <li><svg><use href="#i-check"/></svg><div><strong data-i18n="n.f3">تابع كل طلب لحد ما يخلص</strong><span data-i18n="n.f3d">من القبول للتنفيذ، والمريض شايف الحالة أول بأول.</span></div></li>
             </ul>
-            <a class="btn btn-primary" data-app="/pages/nurse-signup" data-i18n="cta.nurseSignup">سجّل كممرض</a>
+            <a class="btn btn-primary" data-app="/register" data-i18n="cta.nurseSignup">سجّل كممرض</a>
           </div>
           <div class="role-visual" aria-hidden="true">
             <div class="mini-list">
@@ -531,7 +531,7 @@
           </ul>
           <div class="cta-row">
             <a class="btn btn-primary" data-app="/patient/search-nurse" data-i18n="cta.requestNurse">اطلب ممرض</a>
-            <a class="btn btn-outline" data-app="/pages/nurse-signup" data-i18n="cta.joinNurse">انضم كممرض</a>
+            <a class="btn btn-outline" data-app="/register" data-i18n="cta.joinNurse">انضم كممرض</a>
           </div>
         </div>
       </div>
@@ -564,7 +564,7 @@
         <div>
           <h2 data-i18n="ob.title">عيادتك على LifeCare في أربع خطوات</h2>
           <p class="ob-lead" data-i18n="ob.lead">من غير تركيب ولا أجهزة. كل اللي محتاجه موبايل أو كمبيوتر.</p>
-          <a class="btn btn-primary" data-app="/pages/doctor-signup" data-i18n="cta.doctor">سجّل عيادتك</a>
+          <a class="btn btn-primary" data-app="/register" data-i18n="cta.doctor">سجّل عيادتك</a>
         </div>
         <ol class="ob-steps">
           <li><span class="step-n">1</span><div><h3 data-i18n="ob.s1">سجّل وأكّد رقمك</h3><p data-i18n="ob.s1d">رقم الموبايل وكود تحقق يوصلك في رسالة.</p></div></li>
@@ -621,9 +621,9 @@
             <h2 data-i18n="fin.title">ابدأ النهارده</h2>
             <p data-i18n="fin.lead">إنشاء الحساب بياخد دقيقتين. اختار الطريقة اللي تناسبك.</p>
             <div class="cta-row">
-              <a class="btn btn-light" data-app="/pages/patient-signup" data-i18n="cta.patient">احجز كمريض</a>
-              <a class="btn btn-outline-light" data-app="/pages/doctor-signup" data-i18n="cta.doctor">سجّل عيادتك</a>
-              <a class="btn btn-outline-light" data-app="/pages/nurse-signup" data-i18n="cta.joinNurse">انضم كممرض</a>
+              <a class="btn btn-light" data-app="/register" data-i18n="cta.patient">احجز كمريض</a>
+              <a class="btn btn-outline-light" data-app="/register" data-i18n="cta.doctor">سجّل عيادتك</a>
+              <a class="btn btn-outline-light" data-app="/register" data-i18n="cta.joinNurse">انضم كممرض</a>
             </div>
           </div>
         </div>
@@ -641,14 +641,14 @@
         </div>
         <nav class="footer-col" aria-label="للمرضى">
           <h3 data-i18n="foot.patients">للمرضى</h3>
-          <a data-app="/pages/patient-signup" data-i18n="cta.patientSignup">أنشئ حساب مريض</a>
+          <a data-app="/register" data-i18n="cta.patientSignup">أنشئ حساب مريض</a>
           <a data-app="/patient/search-doctor" data-i18n="search.go">ابحث عن طبيب</a>
           <a data-app="/patient/search-nurse" data-i18n="cta.requestNurse">اطلب ممرض</a>
         </nav>
         <nav class="footer-col" aria-label="للأطباء والممرضين">
           <h3 data-i18n="foot.pros">للأطباء والممرضين</h3>
-          <a data-app="/pages/doctor-signup" data-i18n="cta.doctorSignup">سجّل كطبيب</a>
-          <a data-app="/pages/nurse-signup" data-i18n="cta.nurseSignup">سجّل كممرض</a>
+          <a data-app="/register" data-i18n="cta.doctorSignup">سجّل كطبيب</a>
+          <a data-app="/register" data-i18n="cta.nurseSignup">سجّل كممرض</a>
           <a data-app="/login" data-i18n="cta.login">تسجيل الدخول</a>
         </nav>
         <nav class="footer-col" aria-label="الموقع">
