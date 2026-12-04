@@ -12,7 +12,7 @@ A static marketing site for LifeCare (plain HTML, CSS and JS, no build step). It
 Every button with a `data-app="/path"` attribute links into the system. Set the base address at the top of `main.js`:
 
 ```js
-const APP_URL = "https://life-care-front.vercel.app";
+const APP_URL = "https://system.lifecare-egypt.org";
 ```
 
 ## Running locally

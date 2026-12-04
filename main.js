@@ -1,7 +1,7 @@
 /* LifeCare landing
  * APP_URL: the system's address. Every element with data-app="/path" links into it.
  */
-const APP_URL = "https://life-care-front.vercel.app";
+const APP_URL = "https://system.lifecare-egypt.org";
 
 document.documentElement.classList.add("js");
 
